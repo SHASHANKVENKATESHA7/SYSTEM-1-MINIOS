@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM-1 | CPU Scheduling</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: #e5e7eb;
+}
+
+h1 { color: #d4af37; }
+h2 { font-size: 18px; }
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.panel {
+    background: #151d30;
+    border: 1px solid #283650;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 18px 0;
+}
+
+input, select, button {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #40506b;
+    margin: 5px;
+}
+
+input, select {
+    background: #0b1020;
+    color: white;
+    width: 125px;
+}
+
+button {
+    background: #d4af37;
+    color: #111827;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+button:hover { background: #f1cd65; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    border: 1px solid #35445d;
+    padding: 11px;
+    text-align: center;
+}
+
+th { color: #d4af37; }
+
+.gantt {
+    display: flex;
+    overflow-x: auto;
+    padding: 15px 0;
+}
+
+.block {
+    min-width: 75px;
+    padding: 18px 8px;
+    text-align: center;
+    background: #245b83;
+    border: 2px solid #8ec5ff;
+    border-radius: 5px;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #aab6c8;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 12px;
+}
+
+.metric {
+    background: #202d45;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.metric strong {
+    display: block;
+    color: #d4af37;
+    font-size: 24px;
+    margin-top: 8px;
+}
+
+.status { color: #65d6a3; }
+
+@media(max-width:600px) {
+    body { padding: 12px; }
+    input, select { width: 100%; margin: 5px 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>⚙ CPU Scheduling Simulator</h1>
+<p class="status">SYSTEM-1 MINI OS | Phase 3.1</p>
+
+<div class="panel">
+<h2>Scheduling Algorithm</h2>
+
+<select id="algorithm">
+    <option value="FCFS">FCFS</option>
+    <option value="SJF">SJF (Non-preemptive)</option>
+    <option value="RR">Round Robin</option>
+    <option value="PRIORITY">Priority (Non-preemptive)</option>
+</select>
+
+<input id="quantum" type="number" min="1" value="2"
+       placeholder="Time Quantum">
+
+<p><small>For Priority scheduling, a smaller number means higher priority.</small></p>
+</div>
+
+<div class="panel">
+<h2>Add Process</h2>
+
+<input id="pid" placeholder="Process ID" value="P1">
+<input id="arrival" type="number" min="0" value="0"
+       placeholder="Arrival Time">
+<input id="burst" type="number" min="1" value="5"
+       placeholder="Burst Time">
+<input id="priority" type="number" min="0" value="1"
+       placeholder="Priority">
+
+<button onclick="addProcess()">Add Process</button>
+<button onclick="loadSample()">Load Sample</button>
+<button onclick="clearProcesses()">Clear All</button>
+
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Arrival</th>
+<th>Burst</th>
+<th>Priority</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="processTable"></tbody>
+</table>
+
+<br>
+<button onclick="runSimulation()">Run Simulation</button>
+</div>
+
+<div class="panel">
+<h2>Gantt Chart</h2>
+<div id="gantt" class="gantt">
+    Add processes and run the simulation.
+</div>
+</div>
+
+<div class="panel">
+<h2>Scheduling Results</h2>
+
+<div class="metrics">
+<div class="metric">
+Average Waiting Time
+<strong id="avgWaiting">0</strong>
+</div>
+<div class="metric">
+Average Turnaround Time
+<strong id="avgTurnaround">0</strong>
+</div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Completion</th>
+<th>Turnaround</th>
+<th>Waiting</th>
+</tr>
+</thead>
+<tbody id="resultTable"></tbody>
+</table>
+</div>
+
+</div>
+
+<script src="/static/apps/cpu-scheduling.js"></script>
+</body>
+</html>
+                

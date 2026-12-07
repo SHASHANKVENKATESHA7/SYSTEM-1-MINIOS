@@ -1,0 +1,45 @@
+
+# SYSTEM-1 MINI OS
+
+A web-based operating system simulator.
+
+## Technologies
+- HTML
+- CSS
+- JavaScript
+- Python Flask
+- SQLite (planned)
+
+## Features
+- Desktop environment
+- Draggable windows
+- Minimize and maximize
+- File Manager
+- Notepad
+- Terminal
+- Calculator
+- Wallpaper settings
+
+## Installation
+
+Install Python 3.
+
+Create virtual environment:
+
+python -m venv venv
+
+Activate:
+
+venv\Scripts\activate
+
+Install requirements:
+
+pip install -r requirements.txt
+
+Run application:
+
+python backend/app.py
+
+Open browser:
+
+http://127.0.0.1:5000

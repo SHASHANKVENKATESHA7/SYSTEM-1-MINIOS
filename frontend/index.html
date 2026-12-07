@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM-1 MINI OS</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="desktop" id="desktop">
+
+    <!-- Top bar -->
+    <header class="topbar">
+        <div class="brand">◈ SYSTEM<span>-1</span></div>
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <span id="connection">Connecting...</span>
+        </div>
+    </header>
+
+    <!-- Desktop icons -->
+    <section class="desktop-icons">
+        <div class="app-icon" data-app="computer">
+            <div class="icon-image">🖥️</div>
+            <span>My Computer</span>
+        </div>
+
+        <div class="app-icon" data-app="files">
+            <div class="icon-image">📁</div>
+            <span>File Manager</span>
+        </div>
+
+        <div class="app-icon" data-app="notepad">
+            <div class="icon-image">📝</div>
+            <span>Notepad</span>
+        </div>
+
+        <div class="app-icon" data-app="terminal">
+            <div class="icon-image">⌨️</div>
+            <span>Terminal</span>
+        </div>
+
+        <div class="app-icon" data-app="calculator">
+            <div class="icon-image">🧮</div>
+            <span>Calculator</span>
+        </div>
+
+        <div class="app-icon" data-app="settings">
+            <div class="icon-image">⚙️</div>
+            <span>Settings</span>
+        </div>
+
+        <div class="app-icon" data-app="cpu">
+            <div class="icon-image">📊</div>
+            <span>CPU Scheduling</span>
+        </div>
+    </section>
+
+    <!-- Application windows -->
+    <section id="window-container"></section>
+
+    <!-- Start menu -->
+    <section id="start-menu" class="start-menu hidden">
+        <h2>SYSTEM-1</h2>
+        <p>APPLICATIONS</p>
+
+        <button data-launch="computer">🖥️ My Computer</button>
+        <button data-launch="files">📁 File Manager</button>
+        <button data-launch="notepad">📝 Notepad</button>
+        <button data-launch="terminal">⌨️ Terminal</button>
+        <button data-launch="calculator">🧮 Calculator</button>
+        <button data-launch="settings">⚙️ Settings</button>
+        <button data-launch="cpu">📊 CPU Scheduling</button>
+
+        <div class="start-footer">SYSTEM-1 MINI OS v2.0</div>
+    </section>
+
+    <!-- Taskbar -->
+    <footer class="taskbar">
+        <button id="start-button" class="start-button">
+            ◈ START
+        </button>
+
+        <div id="taskbar-apps"></div>
+
+        <div class="taskbar-right">
+            <span>● ONLINE</span>
+            <span id="clock">00:00:00</span>
+            <span id="date"></span>
+        </div>
+    </footer>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
